@@ -107,7 +107,7 @@ const kr7Done = () => kr7Items.filter(id => kr7Marks[id] === 'done').length;
 function kr7Save() { try { localStorage.setItem(kr7Storage, JSON.stringify(kr7Marks)); } catch {} }
 function kr7Reset() { kr7Marks = {}; kr7Save(); }
 function kr7Teaser() {
-  return '<section class="resume"><div><h3>Модуль 7 · Самостоятельная практика</h3><p>'+kr7ContestItems.length+' задач КР №7 и '+kr7PracticeItems.length+' практических заданий. Решено '+kr7Done()+' из '+kr7Items.length+'.</p></div><a class="btn primary" href="#kr7">Открыть задачи</a></section>';
+  return '<section class="resume"><div><h3>Модуль 7 · Самостоятельная практика</h3><p>'+kr7ContestItems.length+' задач КР №7 и '+kr7PracticeItems.length+' практических заданий. Решено '+kr7Done()+' из '+kr7Items.length+'.</p></div><a class="btn primary" href="#practice/7">Открыть задачи</a></section>';
 }
 function kr7Card(g,t) {
   const [id,title,requirement,tag] = t;

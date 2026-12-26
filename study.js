@@ -25,6 +25,6 @@ document.addEventListener('click',e=>{
  if(!['favorite','hard'].includes(type)||!['quiz','kr7','runner'].includes(kind))return;
  const key=markKey(kind,id);studyMarks[key]??={}; const on=studyMarks[key][type]=!isMarked(kind,id,type);
  try{localStorage.setItem(markStore,JSON.stringify(studyMarks))}catch{}
- if(location.hash.startsWith('#favorites')||(location.hash.startsWith('#practice')&&['favorite','hard'].includes(filter))||(location.hash.startsWith('#kr7')&&['favorite','hard'].includes(kr7Filter))){render();return;}
+ if(location.hash.startsWith('#favorites')||(location.hash.startsWith('#practice')&&['favorite','hard'].includes(catalogFilter)||location.hash.startsWith('#tests')&&['favorite','hard'].includes(filter))||(location.hash.startsWith('#kr7')&&['favorite','hard'].includes(kr7Filter))){render();return;}
  for(const same of document.querySelectorAll('button[data-study-kind]'))if(same.dataset.studyKind===kind&&same.dataset.studyId===id&&same.dataset.studyType===type){same.classList.toggle('marked',on);same.setAttribute('aria-pressed',String(on));}
 });
