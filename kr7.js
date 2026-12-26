@@ -40,8 +40,65 @@ const kr7Groups = [
       ['C4', 'Генерация секретного ключа (OpenMP)', 'Используйте OpenMP: K потоков, каждый обрабатывает одну пару (S, N). Объединение результатов — с помощью редукции.', 'OpenMP']
     ]
   }
+  ,{
+    title: 'D. Медианные зарплаты',
+    statement: 'Вычислите медианную зарплату сотрудников каждого отдела. Медиана — центральное значение отсортированной последовательности. При чётном количестве сотрудников возьмите среднее арифметическое двух средних значений, отбросив дробную часть. Способ сортировки выберите самостоятельно.',
+    input: 'Первая строка — N (1 ≤ N ≤ 10), число отделов. Вторая — N чисел Mₙ (1 ≤ Mₙ ≤ 100), количество сотрудников в каждом отделе. Далее ∑Mₙ строк с парами: номер отдела n (1 ≤ n ≤ N) и зарплата Xₙᵢ (0 ≤ Xₙᵢ ≤ 10⁶). Число записей каждого отдела равно Mₙ. Отделы пронумерованы с 1.',
+    output: 'N строк, в каждой — номер отдела и целочисленная медиана зарплат. Порядок строк произвольный.',
+    exampleIn: '3\n3 2 4\n3 12\n1 1\n1 3\n2 6\n3 0\n2 2\n3 7\n1 5\n3 9',
+    exampleOut: '1 3\n2 4\n3 8',
+    tasks: [
+      ['D1', 'Медианные зарплаты', 'Последовательная версия.', 'Последовательная'],
+      ['D2', 'Медианные зарплаты (POSIX threads)', 'Используйте POSIX threads. Количество создаваемых потоков равно N, числу отделов. Обеспечьте максимально равномерное распределение работы.', 'POSIX threads']
+    ]
+  },
+  {
+    title: 'E. Креативные кадры',
+    statement: 'M датчиков передают измерения, чередуясь в порядке от первого до M-го. Кадр состоит из N последовательных измерений каждого датчика (всего N × M значений). Для каждого датчика ставится флаг, если хотя бы одно из его N измерений строго больше Q. После обработки всех датчиков переходят к следующему неперекрывающемуся кадру. Кадр считается креативным, если количество установленных флагов строго превышает max(M/2, 1). Подсчитайте общее число кадров и число креативных кадров.',
+    input: 'Первая строка — N (1 ≤ N ≤ 100), количество отсчётов одного датчика в кадре; M (1 ≤ M ≤ 10), число датчиков/операторов; Q (1 ≤ Q ≤ 100), порог высокой активности. Вторая строка — P (1 ≤ P ≤ 10⁶), общее число измерений; P делится на N × M. Третья строка — P натуральных чисел от 1 до 10, чередующиеся показания датчиков.',
+    output: 'Два целых числа — количество кадров и количество креативных кадров.',
+    exampleIn: '2 3 5\n12\n1 5 4 6 4 2 3 8 5 2 3 10',
+    exampleOut: '2 1',
+    tasks: [
+      ['E1', 'Креативные кадры', 'Последовательная версия.', 'Последовательная'],
+      ['E2', 'Креативные кадры (POSIX threads, mutex)', 'Используйте POSIX threads: M потоков, по одному на датчик. Синхронизация общих данных — мьютексом.', 'Mutex'],
+      ['E3', 'Креативные кадры (POSIX threads, atomic)', 'Используйте POSIX threads: M потоков, по одному на датчик. Синхронизация общих данных — атомарными переменными или операциями.', 'Atomic'],
+      ['E4', 'Креативные кадры (OpenMP)', 'Используйте OpenMP: M потоков, по одному на датчик. Способ синхронизации выбирайте среди директив и функций OpenMP.', 'OpenMP']
+    ]
+  }
 ];
-const kr7Items = kr7Groups.flatMap(g => g.tasks.map(t => t[0]));
+
+const kr7PracticeGroups = [
+  { title: 'Практика 7_1 · POSIX threads и мьютексы', tasks: [
+    ['P71-A','Создание одного потока','Создайте рабочий поток. Главный и рабочий потоки независимо выводят свои идентификаторы; рабочий выводит идентификатор после задержки на пустых вложенных циклах. Используйте pthread_self(). Программа должна дождаться завершения рабочего потока.','В классе'],
+    ['P71-B','Параллельная работа независимых потоков','Введите N (1–10) и N целых A[i] от 1 до 50. Для каждого A[i] вычислите числа Фибоначчи от 1 до A[i] и сумму разностей между ними без упрощения алгоритма. Создайте N потоков. Передавайте адрес структуры с условным номером потока, A[i] и полем результата. После каждой K-й итерации выводите номер потока, номер итерации и текущий результат. K в листке не задан — выберите его для эксперимента.','В классе'],
+    ['P71-C','Параллельная работа потоков с общей переменной','Задайте глобальную M от 10¹² до 10¹⁷ и введите N (1–10), на которое M делится. Каждый из N потоков выполняет M/N итераций (используйте исходное M) и уменьшает общий счётчик на единицу. Сравните четыре версии: без синхронизации; с атомарной переменной; с атомарной переменной и оптимальным размещением синхронизации; с мьютексом. Для отладки используйте уменьшенное M; вариант без синхронизации содержит гонку данных.','В классе'],
+    ['P71-D','Полиэкран для стадиона','По последовательному алгоритму из исходного условия разработайте параллельную версию. Распределите работу между потоками и синхронизируйте критическую секцию мьютексом. Проверьте программу на предоставленных входных данных.','В классе','external'],
+    ['P71-E','Фильтрация биомедицинского сигнала','Разработайте две параллельные версии последовательного алгоритма из исходного условия: с атомарными операциями и с мьютексом в критической секции. Проверьте на исходных тестах.','Домашнее','external'],
+    ['P71-F','Цветовое преобразование','Распараллельте последовательный алгоритм из исходного условия. Реализуйте синхронизацию в двух вариантах — атомарные операции и мьютекс. Проверьте на исходных тестах.','Домашнее','external']
+  ]},
+  { title: 'Практика 7_2 · Условные переменные', tasks: [
+    ['P72-A','Производитель — потребитель: два потока','Один поток генерирует случайные числа и записывает их в общую переменную, второй читает и печатает. Предусмотрите разные задержки потоков. Используйте мьютекс и условную переменную, проверяйте предикат в цикле. Добейтесь завершения после заданного числа значений. Проверьте 1 и 3 значения, меняя более медленный поток. В учебном эксперименте сравните поведение без проверки предиката (возможна взаимная блокировка); не используйте wait без захваченного мьютекса в корректной версии.','В классе'],
+    ['P72-B','Производители — потребители: несколько потоков','Организуйте передачу данных между несколькими производителями и потребителями (например, 5 и 2). Согласуйте суммарное количество произведённых и прочитанных значений, обеспечьте корректное ожидание и завершение потоков без потерь, повторов и взаимной блокировки. Проверьте разные задержки; сравните корректные способы синхронизации, включая отдельные условия ожидания или семафоры.','В классе']
+  ]},
+  { title: 'Практика OpenMP · Классная работа и ДЗ', tasks: [
+    ['P73-A','Номер и количество потоков','Каждый поток OpenMP должен вывести свой номер и число потоков в команде. Количество потоков оставьте по умолчанию.','В классе'],
+    ['P73-B','Вычисление числа π','Численно вычислите интеграл π = ∫₀¹ 4/(1 + x²) dx методом прямоугольников. Реализуйте параллельную версию OpenMP и сравните с последовательной.','В классе'],
+    ['P73-C','Вычисление простых чисел','Найдите все простые числа на отрезке от 2 до N. Разделите его на фрагменты и распределите проверку делителей по потокам OpenMP.','В классе'],
+    ['P73-D','Сумма двух векторов','Реализуйте сложение двух векторов двумя функциями с одинаковой сигнатурой: последовательной и параллельной OpenMP. Проверьте совпадение результатов.','В классе'],
+    ['P73-E','Минимальное (максимальное) значение','Найдите минимум и максимум среди элементов вектора с использованием OpenMP.','Домашнее'],
+    ['P73-F','Произведение матрицы на вектор','Реализуйте умножение матрицы на вектор двумя функциями с одинаковой сигнатурой — последовательной и параллельной OpenMP.','Домашнее'],
+    ['P73-G','Вычисление гистограммы','Заполните массив случайными целыми числами, постройте гистограмму частот параллельно и проверьте правильность результата.','Домашнее'],
+    ['P73-H','Параллельная сортировка методом пузырька ★','Реализуйте метод чётно-нечётной перестановки: чередуйте проходы по независимым парам соседей с разной чётностью начального индекса. Для блочного варианта разбейте массив на p блоков, параллельно отсортируйте каждый, затем чередуйте операции «сравнить и разделить» над соседними блоками. После p блочных проходов проверьте общий порядок элементов.','Домашнее']
+  ]}
+];
+const kr7ContestItems = kr7Groups.flatMap(g => g.tasks.map(t => t[0]));
+const kr7PracticeItems = kr7PracticeGroups.flatMap(g => g.tasks.map(t => t[0]));
+const kr7Items = [...kr7ContestItems,...kr7PracticeItems];
+let kr7Scope = 'all';
+const kr7Shown = () => kr7Scope==='contest'?kr7ContestItems:kr7Scope==='practice'?kr7PracticeItems:kr7Items;
+const kr7Visible = t => kr7Filter==='all'||(kr7Marks[t[0]]||'todo')===kr7Filter;
+const kr7ScopeDone = () => kr7Shown().filter(id=>kr7Marks[id]==='done').length;
 const kr7Storage = 'c-practice-kr7-v1';
 let kr7Marks = (() => { try { const v = JSON.parse(localStorage.getItem(kr7Storage)); return v && typeof v === 'object' ? v : {}; } catch { return {}; } })();
 const kr7Options = [['todo','Не решена'], ['working','В процессе'], ['done','Решена'], ['review','Повторить']];
@@ -50,26 +107,35 @@ const kr7Done = () => kr7Items.filter(id => kr7Marks[id] === 'done').length;
 function kr7Save() { try { localStorage.setItem(kr7Storage, JSON.stringify(kr7Marks)); } catch {} }
 function kr7Reset() { kr7Marks = {}; kr7Save(); }
 function kr7Teaser() {
-  return '<section class="resume"><div><h3>КР №7 · Самостоятельная практика</h3><p>10 задач по многопоточности: условия, примеры и отметки о решении. Решено '+kr7Done()+' из 10.</p></div><a class="btn primary" href="#kr7">Открыть задачи</a></section>';
+  return '<section class="resume"><div><h3>Модуль 7 · Самостоятельная практика</h3><p>'+kr7ContestItems.length+' задач КР №7 и '+kr7PracticeItems.length+' практических заданий. Решено '+kr7Done()+' из '+kr7Items.length+'.</p></div><a class="btn primary" href="#kr7">Открыть задачи</a></section>';
 }
 function kr7Card(g,t) {
   const [id,title,requirement,tag] = t;
   const status = kr7Marks[id] || 'todo';
   return '<article class="kr7-task" data-kr7-task="'+id+'"><div class="kr7-task-head"><span class="num">'+id+'</span><div class="kr7-name"><h3>'+esc(title)+'</h3><span class="meta">'+esc(tag)+' · C17</span></div><label class="kr7-status-label"><span class="meta">Статус</span><select class="kr7-status" data-kr7-status="'+id+'" aria-label="Статус задачи '+id+'">'+kr7Options.map(([v,l])=>'<option value="'+v+'"'+(v===status?' selected':'')+'>'+l+'</option>').join('')+'</select></label></div><details><summary>Условие и пример</summary><div class="kr7-body"><p class="meta">1 секунда · 256 МБ · стандартный ввод/вывод</p><p>'+esc(g.statement)+'</p><div class="note"><strong>Требование к реализации</strong><br>'+esc(requirement)+'</div><h4>Формат ввода</h4><p>'+esc(g.input)+'</p><h4>Формат вывода</h4><p>'+esc(g.output)+'</p><h4>Пример</h4><div class="kr7-examples"><div><span class="meta">Ввод</span><pre>'+esc(g.exampleIn)+'</pre></div><div><span class="meta">Вывод</span><pre>'+esc(g.exampleOut)+'</pre></div></div><a class="btn" target="_blank" rel="noopener noreferrer" href="https://official.contest.yandex.ru/contest/105743/problems/'+id+'/">Оригинал в Яндекс Контесте ↗</a></div></details></article>';
 }
+function kr7PracticeCard(t) {
+  const [id,title,statement,tag,external] = t;
+  const status=kr7Marks[id]||'todo';
+  return '<article class="kr7-task" data-kr7-task="'+id+'"><div class="kr7-task-head"><span class="num">'+id.split('-')[1]+'</span><div class="kr7-name"><h3>'+esc(title)+'</h3><span class="meta">'+esc(tag)+' · C</span></div><label class="kr7-status-label"><span class="meta">Статус</span><select class="kr7-status" data-kr7-status="'+id+'" aria-label="Статус задачи '+esc(title)+'">'+kr7Options.map(([v,l])=>'<option value="'+v+'"'+(v===status?' selected':'')+'>'+l+'</option>').join('')+'</select></label></div><details><summary>Условие задания</summary><div class="kr7-body"><p>'+esc(statement)+'</p>'+(external?'<div class="note">Полное исходное условие и тесты находятся по ссылкам в предоставленной методичке «Пр и ДЗ 7_1». На публичном сайте не размещены.</div>':'')+'</div></details></article>';
+}
 function kr7Page() {
-  const count = kr7Done();
-  return '<div class="eyebrow">МОДУЛЬ 7 · МНОГОПОТОЧНОСТЬ</div><h1>Задачи КР №7</h1><p class="intro">Решай самостоятельно: сначала последовательная версия, затем POSIX threads и OpenMP. Отметки сохраняются в этом браузере. Автоматической проверки кода здесь нет.</p><div class="kr7-overview stat"><strong id="kr7-count">'+count+' / 10</strong><span class="meta">Задач решено</span><div id="kr7-bar">'+bar(count,10)+'</div></div><div class="tabs">'+[['all','Все'],['todo','Не решены'],['working','В процессе'],['done','Решены'],['review','Повторить']].map(([v,l])=>'<button class="tab '+(kr7Filter===v?'selected':'')+'" data-kr7-filter="'+v+'">'+l+'</button>').join('')+'</div><p class="meta">Условия доступны здесь; оригинальный контест может требовать входа или быть закрыт.</p>'+kr7Groups.map(g=>{const visible=g.tasks.filter(t=>kr7Filter==='all'||(kr7Marks[t[0]]||'todo')===kr7Filter);return visible.length?'<section class="kr7-group"><h2>'+esc(g.title)+'</h2>'+visible.map(t=>kr7Card(g,t)).join('')+'</section>':''}).join('')+(!kr7Groups.some(g=>g.tasks.some(t=>kr7Filter==='all'||(kr7Marks[t[0]]||'todo')===kr7Filter))?'<div class="empty">В этой категории пока нет задач.</div>':'');
+  const count=kr7ScopeDone(), total=kr7Shown().length;
+  const contest=kr7Scope==='practice'?'':kr7Groups.map(g=>{const visible=g.tasks.filter(kr7Visible);return visible.length?'<section class="kr7-group"><h2>'+esc(g.title)+'</h2>'+visible.map(t=>kr7Card(g,t)).join('')+'</section>':''}).join('');
+  const practice=kr7Scope==='contest'?'':kr7PracticeGroups.map(g=>{const visible=g.tasks.filter(kr7Visible);return visible.length?'<section class="kr7-group"><h2>'+esc(g.title)+'</h2>'+visible.map(kr7PracticeCard).join('')+'</section>':''}).join('');
+  return '<div class="eyebrow">МОДУЛЬ 7 · МНОГОПОТОЧНОСТЬ</div><h1>Задачи модуля 7</h1><p class="intro">Контрольная №7, практические и домашние задания. Отметки сохраняются в этом браузере; автоматической проверки кода нет.</p><div class="tabs">'+[['all','Все задания ('+kr7Items.length+')'],['contest','КР №7 ('+kr7ContestItems.length+')'],['practice','Практика и ДЗ ('+kr7PracticeItems.length+')']].map(([v,l])=>'<button class="tab '+(kr7Scope===v?'selected':'')+'" data-kr7-scope="'+v+'">'+l+'</button>').join('')+'</div><div class="kr7-overview stat"><strong id="kr7-count">'+count+' / '+total+'</strong><span class="meta">Задач решено</span><div id="kr7-bar">'+bar(count,total)+'</div></div><div class="tabs">'+[['all','Все'],['todo','Не решены'],['working','В процессе'],['done','Решены'],['review','Повторить']].map(([v,l])=>'<button class="tab '+(kr7Filter===v?'selected':'')+'" data-kr7-filter="'+v+'">'+l+'</button>').join('')+'</div>'+(contest?'<p class="meta">Оригинальный контест может требовать входа или быть закрыт.</p><h2>Контрольная работа №7</h2>'+contest:'')+(practice?'<h2>Практические и домашние задания</h2>'+practice:'')+(!contest&&!practice?'<div class="empty">В этой категории пока нет задач.</div>':'');
 }
 document.addEventListener('change',e=>{
   const id=e.target.dataset.kr7Status;
   if(!kr7Items.includes(id)||!kr7Options.some(([v])=>v===e.target.value))return;
   kr7Marks[id]=e.target.value; kr7Save();
   if(kr7Filter!=='all') { render(); return; }
-  document.getElementById('kr7-count').textContent=kr7Done()+' / 10';
-  document.getElementById('kr7-bar').innerHTML=bar(kr7Done(),10);
+  document.getElementById('kr7-count').textContent=kr7ScopeDone()+' / '+kr7Shown().length;
+  document.getElementById('kr7-bar').innerHTML=bar(kr7ScopeDone(),kr7Shown().length);
 });
 document.addEventListener('click',e=>{
+  const scope=e.target.closest('button[data-kr7-scope]');
+  if(scope){kr7Scope=scope.dataset.kr7Scope; render();return;}
   const b=e.target.closest('button[data-kr7-filter]');
   if(b){kr7Filter=b.dataset.kr7Filter; render();}
 });
