@@ -11,7 +11,8 @@ universityTasks.push({id:'U8-V2',name:'Плейлист',topic:'8.1',source:'К�
 const codeStatusKey='c-practice-code-status-v1';
 let codeStatus=(()=>{try{return JSON.parse(localStorage.getItem(codeStatusKey))||{}}catch{return {}}})();
 function getStatus(id){return kr7Items.includes(id)?(kr7Marks[id]||'todo'):(codeStatus[id]||'todo')}
-function setStatus(id,value){if(kr7Items.includes(id)){kr7Marks[id]=value;kr7Save()}else{codeStatus[id]=value;try{localStorage.setItem(codeStatusKey,JSON.stringify(codeStatus))}catch{}}}
+function setStatus(id,value){if(kr7Items.includes(id)){kr7Marks[id]=value;kr7Save()}else{codeStatus[id]=value;try{localStorage.setItem(codeStatusKey,JSON.stringify(codeStatus))}catch{}}const select=document.getElementById('problem-status');if(select?.dataset?.id===id){select.value=value;document.querySelector('.runner-challenge, .project-condition')?.classList.toggle('is-solved',value==='done');}}
+
 function taskKind(id){return kr7Items.includes(id)?'kr7':'runner'}
 function taskTopic(t){if(t.topic)return t.topic;if(t.id.startsWith('P73-')||t.tag?.includes('OpenMP'))return '7.2';if(kr7Items.includes(t.id))return '7.1';return {max:'1.3','sum-array':'2',gcd:'4',reverse:'3'}[t.id]||'1.1'}
 function taskSource(t){return t.source||(kr7ContestItems.includes(t.id)?'КР 7':kr7PracticeItems.includes(t.id)?'Практика / ДЗ 7':'Тренировка')}
@@ -27,7 +28,7 @@ function catalogPage(a){
 function problemPage(id){
  const t=allCodeTasks().find(x=>x.id===id);if(!t)return catalogPage();
  const state=getStatus(id);const nav='<div class="problem-top"><a class="quiet" href="#practice">‹ Все задачи</a><span class="problem-tag">'+esc(taskSource(t))+'</span><label>Статус <select id="problem-status" data-id="'+esc(id)+'">'+kr7Options.map(([v,l])=>'<option value="'+v+'" '+(state===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label></div>';
- if(t.project)return nav+'<h1>'+esc(t.name)+'</h1>'+markButtons(taskKind(id),id)+'<article class="project-condition"><h2>Условие и требования</h2><p style="white-space:pre-line">'+esc(t.condition)+'</p><p class="meta">Многофайловая работа: проверяй сборку локально. Статус можно отметить вручную.</p></article>';
+ if(t.project)return nav+'<h1>'+esc(t.name)+'</h1>'+markButtons(taskKind(id),id)+'<article class="project-condition'+(state==='done'?' is-solved':'')+'"><h2>Условие и требования</h2><p style="white-space:pre-line">'+esc(t.condition)+'</p><p class="meta">Многофайловая работа: проверяй сборку локально. Статус можно отметить вручную.</p></article>';
  return nav+runnerPage(id);
 }
 document.addEventListener('change',e=>{if(e.target.id==='catalog-topic'){location.hash='#practice/'+e.target.value;render()}else if(e.target.id==='catalog-status'){catalogFilter=e.target.value;render()}else if(e.target.id==='problem-status'){setStatus(e.target.dataset.id,e.target.value)}});
