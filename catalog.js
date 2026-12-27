@@ -1025,3 +1025,6 @@ universityTasks.push(...[
   }
 ]);
 
+
+// Заменяем только прежнюю текстовую ссылку, сохраняя требования и ID.
+for(const task of universityTasks){const m=/^EXT-M(\d+)-(\d+)$/.exec(task.id);if(!m)continue;const condition=externalConditions[m[1]]?.[Number(m[2])-1];if(condition){const requirements=task.condition.replace(/^Условие: [^\n]+\n\n/, '');task.condition=condition+'\n\n'+(task.source==='ACMP'?'Формат оригинальной проверки: INPUT.TXT / OUTPUT.TXT.\n\n':'Формат оригинальной проверки: стандартный ввод и вывод.\n\n')+requirements;}}
