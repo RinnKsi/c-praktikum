@@ -4,7 +4,13 @@ let testSession=(()=>{try{return JSON.parse(localStorage.getItem(testSessionKey)
 function saveTestSession(){try{localStorage.setItem(testSessionKey,JSON.stringify(testSession))}catch{}}
 function testQuestions(i){return tasks.filter(t=>t.i===i)}
 function testStart(i){const qs=testQuestions(i);if(!qs.length)return;testSession={chapter:i,ids:qs.map(t=>t.id),answers:{},pos:0};saveTestSession();location.hash='#tests/'+i+'/0';render()}
-function testSessionValid(i){return testSession?.chapter===i&&Array.isArray(testSession.ids)&&testSession.ids.length&&testSession.answers&&testSession.ids.every(id=>tasks.some(t=>t.id===id))}
+function testSessionValid(i){
+ if(testSession?.chapter!==i||!Array.isArray(testSession.ids)||!testSession.ids.length||!testSession.answers||!testSession.ids.every(id=>tasks.some(t=>t.id===id&&t.i===i)))return false;
+ // Append newly added questions to an existing session without losing its answers.
+ const missing=testQuestions(i).map(t=>t.id).filter(id=>!testSession.ids.includes(id));
+ if(missing.length){testSession.ids.push(...missing);saveTestSession()}
+ return true;
+}
 function testPage(a,b){
  const valid=a!==undefined&&/^\d+$/.test(a)&&chapters[Number(a)];
  const i=valid?Number(a):-1;
