@@ -281,6 +281,18 @@ function theorySearch(c,t){return theoryEntry(c,t).join(' ')}
 
 
 const furtherReading={
+ '1.1':[
+  ['Структура программы на C','https://metanit.com/c/tutorial/2.1.php'],
+  ['Основные понятия языка C','https://en.cppreference.com/w/c/language/basic_concepts'],
+  ['Функция main','https://en.cppreference.com/w/c/language/main_function'],
+  ['Руководство по языку C: оглавление','https://metanit.com/c/tutorial/']
+ ],
+ '1.2':[
+  ['Типы данных в C','https://metanit.com/c/tutorial/2.3.php'],
+  ['Константы и литералы','https://metanit.com/c/tutorial/2.5.php'],
+  ['Преобразование типов','https://metanit.com/c/tutorial/2.10.php'],
+  ['Арифметические типы в справочнике C','https://en.cppreference.com/w/c/language/arithmetic_types']
+ ],
  '1.3':[
   ['Арифметические операции','https://metanit.com/c/tutorial/2.6.php'],
   ['Условные операции','https://metanit.com/c/tutorial/2.7.php'],
