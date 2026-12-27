@@ -275,6 +275,87 @@ function theoryDefinitions(c,t){
 }
 function theoryExtras(c,t){
  const [,more,q,a]=theoryEntry(c,t);
- return (more?'<h2>Дополнительный материал</h2><p>'+esc(more)+'</p>':'')+(q&&a?'<h2>Дополнительный вопрос для самопроверки</h2><details class="note"><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>':'');
+ return (more?'<h2>Дополнительный материал</h2><p>'+esc(more)+'</p>':'')+(q&&a?'<h2>Дополнительный вопрос для самопроверки</h2><details class="note"><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>':'')+readingLinks(c);
 }
 function theorySearch(c,t){return theoryEntry(c,t).join(' ')}
+
+
+const furtherReading={
+ '1.3':[
+  ['Арифметические операции','https://metanit.com/c/tutorial/2.6.php'],
+  ['Условные операции','https://metanit.com/c/tutorial/2.7.php'],
+  ['Поразрядные операции','https://metanit.com/c/tutorial/2.8.php'],
+  ['Операции присваивания','https://metanit.com/c/tutorial/2.9.php'],
+  ['Приоритет операций в C','https://en.cppreference.com/w/c/language/operator_precedence']
+ ],
+ '1.4':[
+  ['Функция printf','https://metanit.com/c/tutorial/2.4.php'],
+  ['Функция scanf','https://metanit.com/c/tutorial/2.14.php'],
+  ['Работа со строками: string.h','https://metanit.com/c/tutorial/7.7.php'],
+  ['Форматированный ввод и вывод в строки','https://metanit.com/c/tutorial/7.8.php']
+ ],
+ '5':[
+  ['Открытие и закрытие файловых потоков','https://metanit.com/c/tutorial/7.1.php'],
+  ['Чтение и запись бинарных файлов','https://metanit.com/c/tutorial/7.2.php'],
+  ['Справочник по stdio.h','https://en.cppreference.com/w/c/header/stdio']
+ ],
+ '6.1':[
+  ['Структуры','https://metanit.com/c/tutorial/6.1.php'],
+  ['Структуры и функции','https://metanit.com/c/tutorial/6.5.php'],
+  ['Перечисления','https://metanit.com/c/tutorial/6.8.php'],
+  ['Представление структур в памяти','https://metanit.com/c/tutorial/6.9.php']
+ ],
+ '6.2':[
+  ['Препроцессор и директивы','https://metanit.com/c/tutorial/3.1.php'],
+  ['Макросы #define','https://metanit.com/c/tutorial/3.2.php'],
+  ['Условная компиляция','https://metanit.com/c/tutorial/3.4.php'],
+  ['Макросы для отладки','https://metanit.com/c/tutorial/12.2.php']
+ ],
+ '6.3':[
+  ['Выделение и освобождение памяти','https://metanit.com/c/tutorial/5.8.php'],
+  ['Организация памяти программы','https://metanit.com/c/tutorial/5.18.php'],
+  ['Разделение программы на несколько файлов','https://metanit.com/c/tutorial/3.1.php'],
+  ['Справочник по stdlib.h','https://en.cppreference.com/w/c/header/stdlib']
+ ],
+ '7.1':[
+  ['Создание потоков POSIX','https://metanit.com/c/tutorial/11.1.php'],
+  ['Мьютексы','https://metanit.com/c/tutorial/11.3.php'],
+  ['Условные переменные','https://metanit.com/c/tutorial/11.4.php'],
+  ['Потоки и модель памяти C11','https://en.cppreference.com/w/c/thread']
+ ],
+ '7.2':[
+  ['Введение в OpenMP','https://metanit.com/c/tutorial/11.6.php'],
+  ['Спецификация OpenMP','https://www.openmp.org/spec-html/6.0/openmp.html'],
+  ['Примеры OpenMP','https://www.openmp.org/wp-content/uploads/OpenMP-API-Specification-5-2.pdf']
+ ],
+ '7.3':[
+  ['Официальное руководство CUDA','https://docs.nvidia.com/cuda/cuda-programming-guide/'],
+  ['Введение в CUDA C++','https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html'],
+  ['Спецификация OpenCL','https://registry.khronos.org/OpenCL/specs/3.0-unified/html/']
+ ],
+ '7.4':[
+  ['Линейная регрессия: вводный разбор','https://developers.google.com/machine-learning/crash-course/linear-regression'],
+  ['Метрики регрессии: MSE и R²','https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics'],
+  ['Кластеризация k-means','https://scikit-learn.org/stable/modules/clustering.html#k-means']
+ ],
+ '8.1':[
+  ['Разделяемые библиотеки на Linux','https://metanit.com/c/tutorial/10.1.php'],
+  ['Статические и динамические библиотеки GCC','https://gcc.gnu.org/onlinedocs/gcc/Link-Options.html'],
+  ['Соглашение о связывании C и C++','https://en.cppreference.com/w/cpp/language/language_linkage']
+ ],
+ '8.2':[
+  ['Официальное руководство CMake','https://cmake.org/cmake/help/latest/guide/tutorial/'],
+  ['CMake: добавление библиотеки','https://cmake.org/cmake/help/latest/guide/tutorial/Adding%20a%20Library.html'],
+  ['CTest и тестирование','https://cmake.org/cmake/help/latest/guide/tutorial/Testing%20Support.html']
+ ],
+ '8.3':[
+  ['Рекомендации SEI CERT по безопасному C','https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard'],
+  ['GNU: стандарты кодирования','https://www.gnu.org/prep/standards/standards.html'],
+  ['Документация Doxygen','https://www.doxygen.nl/manual/docblocks.html']
+ ]
+};
+function readingLinks(c){
+ const items=furtherReading[c.n];
+ if(!items)return '';
+ return '<section class="further-reading"><h2>Почитать подробнее</h2><p>Статьи и документация по теме раздела:</p><ul>'+items.map(([label,url])=>'<li><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a></li>').join('')+'</ul></section>';
+}
