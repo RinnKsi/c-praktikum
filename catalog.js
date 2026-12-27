@@ -1026,5 +1026,69 @@ universityTasks.push(...[
 ]);
 
 
+
+universityTasks.push(...[
+  {
+    id: 'PTR-1', name: 'HackerRank — Pointers in C', topic: '2', source: 'HackerRank', tag: 'Указатели',
+    condition: 'В функции update получены указатели на два целых числа. Измени значения по адресам: первое должно стать суммой исходных чисел, второе — их абсолютной разностью.',
+    url: 'https://www.hackerrank.com/challenges/pointer-in-c/problem', tests: [],
+    hint: 'Сохрани исходные значения до изменения объектов.', project: false
+  },
+  {
+    id: 'PTR-2', name: 'HackerRank — Students Marks Sum', topic: '2', source: 'HackerRank', tag: 'Указатель на массив',
+    condition: 'Дан массив оценок, переданный в функцию как указатель. Просуммируй оценки выбранной группы студентов.',
+    url: 'https://www.hackerrank.com/challenges/students-marks-sum/problem', tests: [],
+    hint: 'Имя массива в параметре функции указывает на его первый элемент.', project: false
+  },
+  {
+    id: 'PTR-3', name: 'HackerRank — 1D Arrays in C', topic: '2', source: 'HackerRank', tag: 'Массив и указатель',
+    condition: 'Считай длину массива и его элементы. Создай массив динамически, найди сумму элементов и освободи выделенную память.',
+    url: 'https://www.hackerrank.com/challenges/1d-arrays-in-c/problem', tests: [],
+    hint: 'После malloc проверь выделение памяти; для обхода попробуй двигать указатель.', project: false
+  },
+  {
+    id: 'PTR-4', name: 'Metanit — вывод массива через указатель', topic: '2', source: 'Metanit', tag: 'Арифметика указателей',
+    condition: 'Создай массив целых чисел и выведи его элементы, проходя по массиву указателем. Для обхода используй разыменование и перемещение указателя.',
+    url: 'https://metanit.com/c/practice/7.php', tests: [],
+    hint: 'Начни с указателя на первый элемент и двигай его на один элемент за итерацию.', project: false
+  },
+  {
+    id: 'PTR-5', name: 'Metanit — указатель на строку', topic: '2', source: 'Metanit', tag: 'Указатели и строки',
+    condition: 'Объяви указатель на строковый литерал и выведи строку. Затем попробуй вывести её посимвольно, передвигая указатель до нулевого символа.',
+    url: 'https://metanit.com/c/practice/7.php', tests: [],
+    hint: 'Строка в C заканчивается символом \\0.', project: false
+  },
+  {
+    id: 'PTR-6', name: 'Metanit — доступ к элементам массива', topic: '2', source: 'Metanit', tag: 'Арифметика указателей',
+    condition: 'Для массива {3, 4, 5, 6, 7} получи третий и четвёртый элементы с помощью арифметики указателей и выведи их.',
+    url: 'https://metanit.com/c/practice/7.php', tests: [],
+    hint: 'Сравни выражения p + k и адрес элемента с индексом k.', project: false
+  },
+  {
+    id: 'PTR-7', name: 'The Work Gym — Rotate three values', topic: '2', source: 'The Work Gym', tag: 'Указатели в функции',
+    condition: 'Напиши функцию rotate3 с тремя указателями на целые числа. Переставь значения так, чтобы первое получило старое значение второго, второе — третьего, а третье — первого.',
+    url: 'https://theworkgym.com/cpp/c-pointers-practice/', tests: [],
+    hint: 'До присваиваний сохрани значение, которое иначе будет потеряно.', project: false
+  },
+  {
+    id: 'PTR-8', name: 'The Work Gym — Add to every element', topic: '2', source: 'The Work Gym', tag: 'Указатель на массив',
+    condition: 'Реализуй add_all: прибавь delta к каждому элементу диапазона [begin, end), обходя его указателем. Верни количество изменённых элементов.',
+    url: 'https://theworkgym.com/cpp/c-pointers-practice/', tests: [],
+    hint: 'Диапазон полуоткрытый: end уже не входит в него.', project: false
+  },
+  {
+    id: 'PTR-9', name: 'The Work Gym — Parse a price', topic: '2', source: 'The Work Gym', tag: 'Выходные параметры',
+    condition: 'Напиши parse_price для строки формата «12.05». Запиши целую часть и копейки через два выходных указателя. При неверном формате верни 0 и не меняй значения результатов.',
+    url: 'https://theworkgym.com/cpp/c-pointers-practice/', tests: [],
+    hint: 'Проверь точку и наличие ровно двух цифр после неё до записи выходных значений.', project: false
+  },
+  {
+    id: 'PTR-10', name: 'The Work Gym — Last nonzero position', topic: '2', source: 'The Work Gym', tag: 'Обход массива указателем',
+    condition: 'Найди индекс последнего ненулевого элемента массива. Если массив пуст или все элементы равны нулю, верни -1. Выполни поиск с конца.',
+    url: 'https://theworkgym.com/cpp/c-pointers-practice/', tests: [],
+    hint: 'Для обратного обхода начни с адреса последнего элемента и двигайся к началу.', project: false
+  }
+]);
+
 // Заменяем только прежнюю текстовую ссылку, сохраняя требования и ID.
 for(const task of universityTasks){const m=/^EXT-M(\d+)-(\d+)$/.exec(task.id);if(!m)continue;const condition=externalConditions[m[1]]?.[Number(m[2])-1];if(condition){const requirements=task.condition.replace(/^Условие: [^\n]+\n\n/, '');task.condition=condition+'\n\n'+(task.source==='ACMP'?'Формат оригинальной проверки: INPUT.TXT / OUTPUT.TXT.\n\n':'Формат оригинальной проверки: стандартный ввод и вывод.\n\n')+requirements;}}
